@@ -199,6 +199,17 @@
     }
     select option { background: #17192b; color: white; }
 
+    .input-row { display: flex; gap: 6px; align-items: center; }
+    .eye-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 9px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     .chat-top { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
     .chat-messages {
       flex: 1;
@@ -257,20 +268,13 @@
       align-items: center;
       justify-content: center;
     }
-    .mic-recording {
-      background: #ef4444 !important;
-      animation: micPulse 1s infinite;
-    }
+    .mic-recording { background: #ef4444 !important; animation: micPulse 1s infinite; }
     @keyframes micPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
       50% { box-shadow: 0 0 0 10px rgba(239,68,68,0); }
     }
 
-    .call-stage {
-      text-align: center;
-      padding: 24px 16px;
-      border-color: rgba(255, 94, 156, 0.35);
-    }
+    .call-stage { text-align: center; padding: 24px 16px; border-color: rgba(255, 94, 156, 0.35); }
     .call-avatar-ring {
       width: 126px;
       height: 126px;
@@ -292,35 +296,16 @@
       box-shadow: 0 0 0 10px rgba(255, 94, 156, 0.28), 0 0 42px rgba(255, 94, 156, 0.75);
       animation: wave 0.7s infinite ease-in-out;
     }
-    @keyframes wave {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
+    @keyframes wave { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
-    .voice-bars {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      height: 28px;
-      margin: 8px 0 12px;
-    }
-    .voice-bars span {
-      width: 4px;
-      height: 8px;
-      background: var(--pink);
-      border-radius: 4px;
-      transition: height 0.15s;
-    }
+    .voice-bars { display: flex; justify-content: center; align-items: center; gap: 5px; height: 28px; margin: 8px 0 12px; }
+    .voice-bars span { width: 4px; height: 8px; background: var(--pink); border-radius: 4px; transition: height 0.15s; }
     .bars-active span { animation: eq 0.6s infinite alternate ease-in-out; }
     .bars-active span:nth-child(2) { animation-delay: 0.15s; }
     .bars-active span:nth-child(3) { animation-delay: 0.3s; }
     .bars-active span:nth-child(4) { animation-delay: 0.1s; }
     .bars-active span:nth-child(5) { animation-delay: 0.25s; }
-    @keyframes eq {
-      from { height: 6px; }
-      to { height: 26px; }
-    }
+    @keyframes eq { from { height: 6px; } to { height: 26px; } }
 
     .live-subtitle {
       min-height: 62px;
@@ -336,34 +321,21 @@
 
     .call-controls { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .call-ctrl-btn {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.1);
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.1);
+      color: white; font-size: 22px; cursor: pointer;
     }
 
     .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       background: rgba(13, 16, 30, 0.96);
       border-top: 1px solid var(--border);
       padding: 6px 4px 8px;
     }
     .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      padding: 4px 0;
+      background: none; border: none; color: var(--muted); font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; padding: 4px 0;
     }
     .nav-btn span:first-child { font-size: 19px; }
     .nav-btn.active { color: var(--pink); font-weight: 600; }
@@ -373,23 +345,8 @@
     .status-text { font-size: 12.5px; color: #fbbf24; margin-top: 10px; line-height: 1.45; }
     .status-text a { color: #60a5fa; text-decoration: underline; }
 
-    .memory-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .icon-btn {
-      background: rgba(255,255,255,0.08);
-      border: none;
-      color: white;
-      padding: 6px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-    }
+    .memory-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; margin-bottom: 10px; }
+    .icon-btn { background: rgba(255,255,255,0.08); border: none; color: white; padding: 6px 9px; border-radius: 8px; cursor: pointer; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -490,12 +447,7 @@
     <div id="page-chat" class="page">
       <div class="chat-top">
         <span id="chatMoodBadge" style="font-size:22px;">💖</span>
-        <select id="modelSelect" onchange="saveModelSelection()">
-          <option value="groq:llama-3.1-8b-instant">⚡ Groq Llama 3.1 8B (সবচেয়ে দ্রুত)</option>
-          <option value="groq:llama-3.3-70b-versatile">🚀 Groq Llama 3.3 70B (বুদ্ধিমান ও দ্রুত)</option>
-          <option value="gemini:gemini-4-hydrogen">✨ Gemini 4 Hydrogen (কোডিং ও বাংলা)</option>
-          <option value="gemini:gemini-3.8-flash">🌟 Gemini 3.8 Flash (ফ্রি ও সুষম)</option>
-        </select>
+        <select id="modelSelect" onchange="saveModelSelection()"><option value="groq:openai/gpt-oss-20b">⚡ Groq GPT-OSS 20B (সুপার ফাস্ট)</option><option value="groq:qwen/qwen3.8-27b">🚀 Groq Qwen 3.8 27B (স্মার্ট)</option><option value="groq:llama-3.3-70b-versatile">🦙 Groq Llama 3.3 70B</option><option value="gemini:gemini-3.8-flash">✨ Gemini 3.8 Flash (ফ্রি ও বাংলা)</option><option value="gemini:gemini-3.5-flash-lite">🌟 Gemini 3.5 Flash-Lite (দ্রুত)</option></select>
         <button class="icon-btn" id="autoSpeakToggleBtn" onclick="toggleChatAutoSpeak()" title="অটো ভয়েস">🔊</button>
         <button class="icon-btn" onclick="clearChat()" title="চ্যাট মুছুন">🗑️</button>
       </div>
@@ -522,9 +474,7 @@
         </div>
 
         <h3 id="callCompName">সঙ্গী</h3>
-        <div id="callStatusLabel" class="small-note" style="margin-top:4px; color:#f9a8d4;">
-          কল শুরু করতে সবুজ বাটনে চাপুন
-        </div>
+        <div id="callStatusLabel" class="small-note" style="margin-top:4px; color:#f9a8d4;">কল শুরু করতে সবুজ বাটনে চাপুন</div>
 
         <div class="voice-bars" id="voiceBars">
           <span></span><span></span><span></span><span></span><span></span>
@@ -573,20 +523,43 @@
       <h3 style="margin-bottom:12px;">⚙️ সেটিংস ও কণ্ঠ</h3>
 
       <div class="glass" style="border-color: rgba(255, 94, 156, 0.4);">
+        <strong>🔑 ফ্রি AI API Key (স্বয়ংক্রিয়ভাবে সেভ হয়)</strong>
+
+        <label class="field-label">Groq API Key (gsk_ দিয়ে শুরু — ফাস্ট উত্তরের জন্য)</label>
+        <div class="input-row">
+          <input type="password" id="setGroqKey" placeholder="gsk_..." oninput="onKeyInput()">
+          <button class="eye-btn" onclick="toggleVis('setGroqKey')">👁️</button>
+        </div>
+        <div id="groqHint" class="small-note"></div>
+
+        <label class="field-label">Google Gemini API Key (AIza দিয়ে শুরু)</label>
+        <div class="input-row">
+          <input type="password" id="setGeminiKey" placeholder="AIza..." oninput="onKeyInput()">
+          <button class="eye-btn" onclick="toggleVis('setGeminiKey')">👁️</button>
+        </div>
+        <div id="geminiHint" class="small-note"></div>
+
+        <button class="btn btn-purple" style="margin-top:12px;" onclick="verifyAndLoadModels()">
+          🔍 Key টেস্ট ও সক্রিয় মডেল লোড করুন
+        </button>
+        <div id="apiVerifyStatus" class="status-text"></div>
+      </div>
+
+      <div class="glass">
         <strong>🎙️ মেয়েলি কণ্ঠ ও স্পিচ সেটিংস</strong>
 
         <label class="field-label">কণ্ঠ বেছে নিন (বাংলা নারী কণ্ঠ)</label>
-        <select id="setVoiceSelect"><option value="">অটো সেরা বাংলা মেয়েলি কণ্ঠ</option><option value="Bengali Bangladesh">Bengali Bangladesh (bn_BD)</option><option value="Bengali India">Bengali India (bn_IN)</option></select>
+        <select id="setVoiceSelect" onchange="autoSaveFields()"><option value="">অটো সেরা বাংলা মেয়েলি কণ্ঠ</option><option value="Bengali Bangladesh">Bengali Bangladesh (bn_BD)</option><option value="Bengali India">Bengali India (bn_IN)</option></select>
 
-        <label class="field-label">কণ্ঠের সুর / Pitch (<span id="pitchVal">1.35</span> — মেয়েলি সুরে ১.১০-১.২৫ ভালো)</label>
-        <input type="range" id="setVoicePitch" min="0.8" max="1.4" step="0.05" oninput="document.getElementById('pitchVal').textContent=this.value">
+        <label class="field-label">কণ্ঠের সুর / Pitch (<span id="pitchVal">1.35</span>)</label>
+        <input type="range" id="setVoicePitch" min="0.8" max="1.4" step="0.05" oninput="document.getElementById('pitchVal').textContent=this.value; autoSaveFields();">
 
         <label class="field-label">কথা বলার গতি (<span id="rateVal">0.9</span>)</label>
-        <input type="range" id="setVoiceRate" min="0.8" max="1.35" step="0.05" oninput="document.getElementById('rateVal').textContent=this.value">
+        <input type="range" id="setVoiceRate" min="0.8" max="1.35" step="0.05" oninput="document.getElementById('rateVal').textContent=this.value; autoSaveFields();">
 
         <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; cursor:pointer;">
-          <input type="checkbox" id="setUseWhisper" style="width:auto;">
-          Groq Whisper মাইক ব্যবহার করুন (সাধারণ বাংলা মাইক কাজ না করলে)
+          <input type="checkbox" id="setUseWhisper" style="width:auto;" onchange="autoSaveFields()">
+          Groq Whisper মাইক ব্যবহার করুন
         </label>
 
         <button class="btn btn-outline" style="margin-top:10px;" onclick="testFemaleVoice()">🔊 কণ্ঠ টেস্ট করুন</button>
@@ -595,34 +568,25 @@
       <div class="glass">
         <strong>👤 প্রোফাইল ও কথার ধরন</strong>
         <label class="field-label">সঙ্গীর নাম</label>
-        <input type="text" id="setCompName" placeholder="সঙ্গী">
+        <input type="text" id="setCompName" placeholder="সঙ্গী" oninput="autoSaveFields()">
 
         <label class="field-label">আপনার নাম</label>
-        <input type="text" id="setUserName" placeholder="আপনার নাম">
+        <input type="text" id="setUserName" placeholder="আপনার নাম" oninput="autoSaveFields()">
 
         <label class="field-label">সঙ্গী আপনাকে কী বলে ডাকবে?</label>
-        <input type="text" id="setNickname" placeholder="প্রিয় / বন্ধু">
+        <input type="text" id="setNickname" placeholder="প্রিয় / বন্ধু" oninput="autoSaveFields()">
 
         <label class="field-label">কথার ধরন</label>
-        <select id="setStyle">
+        <select id="setStyle" onchange="autoSaveFields()">
           <option value="mixed">স্বাভাবিক মিশ্র বাংলা</option>
           <option value="shuddho">শুদ্ধ বাংলা</option>
           <option value="regional">হালকা আঞ্চলিক বাংলা</option>
         </select>
 
         <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; cursor:pointer;">
-          <input type="checkbox" id="setAutoMood" style="width:auto;">
+          <input type="checkbox" id="setAutoMood" style="width:auto;" onchange="autoSaveFields()">
           অটো মুড (কথার সুর বুঝে নিজেই মেজাজ বদলাবে)
         </label>
-      </div>
-
-      <div class="glass">
-        <strong>🔑 ফ্রি AI API Key (শুধু আপনার ফোনেই থাকবে)</strong>
-        <label class="field-label">Groq API Key (⚡ কল মোডে সুপার ফাস্ট উত্তরের জন্য সেরা)</label>
-        <input type="password" id="setGroqKey" placeholder="gsk_...">
-
-        <label class="field-label">Google Gemini API Key</label>
-        <input type="password" id="setGeminiKey" placeholder="AIza...">
       </div>
 
       <div class="glass" style="border-color: rgba(139, 92, 246, 0.45);">
@@ -632,10 +596,13 @@
         </p>
 
         <label class="field-label">GitHub Personal Access Token</label>
-        <input type="password" id="setGhToken" placeholder="ghp_...">
+        <div class="input-row">
+          <input type="password" id="setGhToken" placeholder="ghp_..." oninput="autoSaveFields()">
+          <button class="eye-btn" onclick="toggleVis('setGhToken')">👁️</button>
+        </div>
 
         <label class="field-label">রিপোজিটরির নাম</label>
-        <input type="text" id="setGhRepo" placeholder="shongi-ai-app">
+        <input type="text" id="setGhRepo" placeholder="shongi-ai-app" oninput="autoSaveFields()">
 
         <div style="display:flex; gap:8px; align-items:center; margin-top:10px;">
           <button class="btn btn-purple" style="width:auto; padding:9px 14px;" onclick="connectGithub()">কানেক্ট করুন</button>
@@ -676,6 +643,14 @@
     { id: 'wife', emoji: '👰', label: 'বউ মোড', hint: 'তুমি একজন ভালোবাসাময় ও দায়িত্বশীল জীবনসঙ্গীর মতো কথা বলবে।' }
   ];
 
+  const DEFAULT_MODELS = [
+    { value: 'groq:openai/gpt-oss-20b', label: '⚡ Groq GPT-OSS 20B (সুপার ফাস্ট)' },
+    { value: 'groq:qwen/qwen3.8-27b', label: '🚀 Groq Qwen 3.8 27B (স্মার্ট)' },
+    { value: 'groq:llama-3.3-70b-versatile', label: '🦙 Groq Llama 3.3 70B' },
+    { value: 'gemini:gemini-3.8-flash', label: '✨ Gemini 3.8 Flash (ফ্রি ও বাংলা)' },
+    { value: 'gemini:gemini-3.5-flash-lite', label: '🌟 Gemini 3.5 Flash-Lite (দ্রুত)' }
+  ];
+
   const DEFAULT_STATE = {
     companionName: 'সঙ্গী',
     userName: 'বন্ধু',
@@ -684,7 +659,7 @@
     autoMood: false,
     mode: 'companion',
     moodId: 'caring',
-    model: 'groq:llama-3.1-8b-instant',
+    model: 'groq:openai/gpt-oss-20b',
     geminiKey: '',
     groqKey: '',
     ghToken: '',
@@ -694,7 +669,8 @@
     voicePitch: 1.15,
     voiceRate: 1.05,
     chatAutoSpeak: true,
-    useWhisper: false
+    useWhisper: false,
+    customModels: null
   };
 
   let state = { ...DEFAULT_STATE, ...(JSON.parse(localStorage.getItem('shongi_state_v1') || '{}')) };
@@ -704,6 +680,10 @@
 
   let isSending = false;
   let activeAbortCtrl = null;
+
+  function cleanKey(val) {
+    return (val || '').replace(/[\s\u200B-\u200D\uFEFF]/g, '').trim();
+  }
 
   function persist() {
     localStorage.setItem('shongi_state_v1', JSON.stringify(state));
@@ -719,6 +699,11 @@
     document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
   }
 
+  function toggleVis(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === 'password' ? 'text' : 'password';
+  }
+
   function getGreeting() {
     const h = new Date().getHours();
     if (h < 12) return 'শুভ সকাল';
@@ -727,33 +712,131 @@
     return 'শুভ রাত্রি';
   }
 
+  // ==================== API Key অটো-সেভ ও যাচাই ====================
+  function onKeyInput() {
+    const groq = cleanKey(document.getElementById('setGroqKey').value);
+    const gemini = cleanKey(document.getElementById('setGeminiKey').value);
+
+    const gHint = document.getElementById('groqHint');
+    const mHint = document.getElementById('geminiHint');
+
+    if (groq.startsWith('AIza')) gHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি Gemini-এর Key! নিচের Gemini বক্সে বসান।</span>';
+    else if (groq.startsWith('ghp_') || groq.startsWith('github_pat_')) gHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি GitHub টোকেন! নিচের GitHub বক্সে বসান।</span>';
+    else if (groq.startsWith('gsk_')) gHint.innerHTML = '<span style="color:#4ade80;">✓ সঠিক Groq ফরম্যাট</span>';
+    else gHint.textContent = '';
+
+    if (gemini.startsWith('gsk_')) mHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি Groq-এর Key! ওপরের Groq বক্সে বসান।</span>';
+    else if (gemini.startsWith('ghp_') || gemini.startsWith('github_pat_')) mHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি GitHub টোকেন!</span>';
+    else if (gemini.startsWith('AIza')) mHint.innerHTML = '<span style="color:#4ade80;">✓ সঠিক Gemini ফরম্যাট</span>';
+    else mHint.textContent = '';
+
+    state.groqKey = groq;
+    state.geminiKey = gemini;
+    persist();
+  }
+
+  function autoSaveFields() {
+    state.companionName = document.getElementById('setCompName').value.trim() || 'সঙ্গী';
+    state.userName = document.getElementById('setUserName').value.trim() || 'বন্ধু';
+    state.userNickname = document.getElementById('setNickname').value.trim() || 'প্রিয়';
+    state.style = document.getElementById('setStyle').value;
+    state.autoMood = document.getElementById('setAutoMood').checked;
+    state.ghToken = cleanKey(document.getElementById('setGhToken').value);
+    state.ghRepo = document.getElementById('setGhRepo').value.trim() || 'shongi-ai-app';
+    state.voiceName = document.getElementById('setVoiceSelect').value;
+    state.voicePitch = parseFloat(document.getElementById('setVoicePitch').value);
+    state.voiceRate = parseFloat(document.getElementById('setVoiceRate').value);
+    state.useWhisper = document.getElementById('setUseWhisper').checked;
+    persist();
+  }
+
+  async function verifyAndLoadModels() {
+    onKeyInput();
+    const out = document.getElementById('apiVerifyStatus');
+    out.textContent = 'যাচাই করা হচ্ছে...';
+
+    const foundModels = [];
+    const logs = [];
+
+    if (state.groqKey) {
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/models', {
+          headers: { 'Authorization': `Bearer ${state.groqKey}` }
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        const chatModels = (data.data || [])
+          .map(m => m.id)
+          .filter(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts') && !id.includes('orpheus'));
+        chatModels.forEach(id => foundModels.push({ value: `groq:${id}`, label: `⚡ Groq: ${id}` }));
+        logs.push(`✅ Groq সঠিক (${chatModels.length}টি মডেল পাওয়া গেছে)`);
+      } catch (e) {
+        logs.push(`❌ Groq: ${e.message}`);
+      }
+    }
+
+    if (state.geminiKey) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(state.geminiKey)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+        const gModels = (data.models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && !m.name.includes('image') && !m.name.includes('tts'))
+          .map(m => m.name.replace('models/', ''))
+          .slice(0, 8);
+        gModels.forEach(id => foundModels.push({ value: `gemini:${id}`, label: `✨ Gemini: ${id}` }));
+        logs.push(`✅ Gemini সঠিক (${gModels.length}টি মডেল পাওয়া গেছে)`);
+      } catch (e) {
+        logs.push(`❌ Gemini: ${e.message}`);
+      }
+    }
+
+    if (!state.groqKey && !state.geminiKey) {
+      out.textContent = '⚠️ অন্তত একটি API Key বসান!';
+      return;
+    }
+
+    if (foundModels.length > 0) {
+      state.customModels = foundModels;
+      if (!foundModels.some(m => m.value === state.model)) {
+        state.model = foundModels[0].value;
+      }
+      persist();
+      renderModelSelect();
+    }
+
+    out.innerHTML = logs.join('<br>');
+  }
+
+  function renderModelSelect() {
+    const sel = document.getElementById('modelSelect');
+    const list = (state.customModels && state.customModels.length) ? state.customModels : DEFAULT_MODELS;
+    sel.innerHTML = list.map(m => `<option value="${escapeHtml(m.value)}">${escapeHtml(m.label)}</option>`).join('');
+    if (list.some(m => m.value === state.model)) {
+      sel.value = state.model;
+    } else {
+      state.model = list[0].value;
+      sel.value = state.model;
+    }
+  }
+
   // ==================== মেয়েলি কণ্ঠ (TTS) ====================
-  let availableVoices = [];
-  let speechQueue = [];
-  let isSpeakingQueue = false;
-  let onSpeechQueueEmpty = null;
+  let availableVoices = [], speechQueue = [], isSpeakingQueue = false, onSpeechQueueEmpty = null;
 
   function loadVoices() {
     if (!('speechSynthesis' in window)) return;
     availableVoices = window.speechSynthesis.getVoices();
     const sel = document.getElementById('setVoiceSelect');
     if (!sel) return;
-
     const bnVoices = availableVoices.filter(v =>
       v.lang.toLowerCase().startsWith('bn') || v.name.toLowerCase().includes('bengali') || v.name.toLowerCase().includes('bangla')
     );
     const listToShow = bnVoices.length ? bnVoices : availableVoices.slice(0, 20);
-
     sel.innerHTML = `<option value="">অটো সেরা বাংলা মেয়েলি কণ্ঠ</option>` +
       listToShow.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('');
-
     if (state.voiceName) sel.value = state.voiceName;
   }
-
-  if ('speechSynthesis' in window) {
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  }
+  if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
 
   function pickBestFemaleBanglaVoice() {
     if (!availableVoices.length) availableVoices = window.speechSynthesis.getVoices();
@@ -768,14 +851,9 @@
     return female || bn.find(v => v.lang.toLowerCase() === 'bn-bd') || bn[0];
   }
 
-  function cleanTextForSpeech(txt) {
-    return txt.replace(/[*_`#>\[\]()]/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-
+  function cleanTextForSpeech(txt) { return txt.replace(/[*_`#>\[\]()]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function stopAllSpeech() {
-    speechQueue = [];
-    isSpeakingQueue = false;
-    onSpeechQueueEmpty = null;
+    speechQueue = []; isSpeakingQueue = false; onSpeechQueueEmpty = null;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     setCallVisualState('idle');
   }
@@ -801,8 +879,7 @@
       return;
     }
     isSpeakingQueue = true;
-    const text = speechQueue.shift();
-    const utter = new SpeechSynthesisUtterance(text);
+    const utter = new SpeechSynthesisUtterance(speechQueue.shift());
     const voice = pickBestFemaleBanglaVoice();
     if (voice) utter.voice = voice;
     utter.lang = voice?.lang || 'bn-BD';
@@ -815,10 +892,7 @@
   }
 
   function testFemaleVoice() {
-    stopAllSpeech();
-    state.voiceName = document.getElementById('setVoiceSelect').value;
-    state.voicePitch = parseFloat(document.getElementById('setVoicePitch').value);
-    state.voiceRate = parseFloat(document.getElementById('setVoiceRate').value);
+    stopAllSpeech(); autoSaveFields();
     enqueueSpeech(`হ্যালো ${state.userNickname}! আমি তোমার ${state.companionName}, তোমার সাথে কথা বলতে আমার খুব ভালো লাগছে।`);
   }
 
@@ -842,8 +916,9 @@
     document.getElementById('callMoodEmoji').textContent = isComp ? mood.emoji : '💻';
     document.getElementById('callCompName').textContent = state.companionName;
     document.getElementById('memCount').textContent = memories.length;
-    document.getElementById('modelSelect').value = state.model;
     document.getElementById('autoSpeakToggleBtn').textContent = state.chatAutoSpeak ? '🔊' : '🔇';
+
+    renderModelSelect();
 
     document.getElementById('moodChips').innerHTML = MOODS.map(m => `
       <button class="chip ${m.id === state.moodId && !state.autoMood ? 'selected' : ''}" onclick="setMood('${m.id}')">
@@ -887,21 +962,10 @@
   }
 
   function saveSettings() {
-    state.companionName = document.getElementById('setCompName').value.trim() || 'সঙ্গী';
-    state.userName = document.getElementById('setUserName').value.trim() || 'বন্ধু';
-    state.userNickname = document.getElementById('setNickname').value.trim() || 'প্রিয়';
-    state.style = document.getElementById('setStyle').value;
-    state.autoMood = document.getElementById('setAutoMood').checked;
-    state.geminiKey = document.getElementById('setGeminiKey').value.trim();
-    state.groqKey = document.getElementById('setGroqKey').value.trim();
-    state.ghToken = document.getElementById('setGhToken').value.trim();
-    state.ghRepo = document.getElementById('setGhRepo').value.trim() || 'shongi-ai-app';
-    state.voiceName = document.getElementById('setVoiceSelect').value;
-    state.voicePitch = parseFloat(document.getElementById('setVoicePitch').value);
-    state.voiceRate = parseFloat(document.getElementById('setVoiceRate').value);
-    state.useWhisper = document.getElementById('setUseWhisper').checked;
-    persist(); renderUI();
-    alert('✅ সেটিংস সেভ করা হয়েছে!');
+    onKeyInput();
+    autoSaveFields();
+    renderUI();
+    alert('✅ সব সেটিংস সেভ করা হয়েছে!');
   }
 
   // ==================== স্মৃতি ====================
@@ -964,17 +1028,22 @@
     if (activeAbortCtrl) activeAbortCtrl.abort();
     activeAbortCtrl = new AbortController();
 
+    const list = (state.customModels && state.customModels.length) ? state.customModels : DEFAULT_MODELS;
+    const allValues = list.map(m => m.value);
+
     let candidates = isLiveCall
-      ? ['groq:llama-3.1-8b-instant', 'groq:llama-3.3-70b-versatile', 'gemini:gemini-4-hydrogen', 'gemini:gemini-3.8-flash']
-      : [state.model, 'groq:llama-3.1-8b-instant', 'groq:llama-3.3-70b-versatile', 'gemini:gemini-4-hydrogen', 'gemini:gemini-3.8-flash'];
+      ? [...allValues.filter(v => v.startsWith('groq:')), ...allValues.filter(v => v.startsWith('gemini:'))]
+      : [state.model, ...allValues];
 
     candidates = candidates.filter((v, i, a) => a.indexOf(v) === i);
     const sysPrompt = buildSystemPrompt(isLiveCall);
-    let lastErr = 'সেটিংসে Groq বা Gemini API Key বসান।';
+    const errors = [];
 
     for (const cand of candidates) {
-      const [prov, modelId] = cand.split(':');
-      const key = prov === 'gemini' ? state.geminiKey : state.groqKey;
+      const idx = cand.indexOf(':');
+      const prov = cand.slice(0, idx);
+      const modelId = cand.slice(idx + 1);
+      const key = cleanKey(prov === 'gemini' ? state.geminiKey : state.groqKey);
       if (!key) continue;
 
       try {
@@ -985,10 +1054,14 @@
         return;
       } catch (e) {
         if (e.name === 'AbortError') throw e;
-        lastErr = e.message;
+        errors.push(`${prov} (${modelId}): ${e.message}`);
       }
     }
-    throw new Error(lastErr);
+
+    if (!errors.length) {
+      throw new Error('সেটিংসে Groq বা Gemini API Key বসানো নেই!');
+    }
+    throw new Error(errors.join('\n'));
   }
 
   async function streamGroq(apiKey, modelId, sysPrompt, historySlice, userText, onToken, signal) {
@@ -1002,7 +1075,7 @@
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
       body: JSON.stringify({ model: modelId, messages: msgs, temperature: 0.78, stream: true })
     });
-    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error?.message || `Groq HTTP ${res.status}`);
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error?.message || `HTTP ${res.status}`);
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder('utf-8');
@@ -1030,12 +1103,12 @@
   async function streamGemini(apiKey, modelId, sysPrompt, historySlice, userText, onToken, signal) {
     const contents = historySlice.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }));
     contents.push({ role: 'user', parts: [{ text: userText }] });
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:streamGenerateContent?alt=sse`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`, {
       method: 'POST', signal,
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ system_instruction: { parts: [{ text: sysPrompt }] }, contents })
     });
-    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error?.message || `Gemini HTTP ${res.status}`);
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error?.message || `HTTP ${res.status}`);
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder('utf-8');
@@ -1342,9 +1415,9 @@
     `).join('');
   }
 
-  // ==================== GitHub কানেকশন ও আপডেটেড APK বিল্ড (Node 24 + Capacitor 7) ====================
+  // ==================== GitHub কানেকশন ও APK বিল্ড ====================
   async function connectGithub() {
-    const token = document.getElementById('setGhToken').value.trim();
+    const token = cleanKey(document.getElementById('setGhToken').value);
     const repo = document.getElementById('setGhRepo').value.trim() || 'shongi-ai-app';
     const statusEl = document.getElementById('ghConnStatus');
     if (!token) { statusEl.textContent = '⚠️ টোকেন দিন'; return; }
@@ -1381,6 +1454,9 @@
     clone.querySelector('#apkStatusBox').innerHTML = '';
     clone.querySelector('#apkDownloadBox').style.display = 'none';
     clone.querySelector('#ghConnStatus').innerHTML = '';
+    clone.querySelector('#apiVerifyStatus').innerHTML = '';
+    clone.querySelector('#groqHint').innerHTML = '';
+    clone.querySelector('#geminiHint').innerHTML = '';
     clone.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     clone.querySelector('#page-home').classList.add('active');
     clone.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));

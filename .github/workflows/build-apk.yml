@@ -28,7 +28,7 @@ jobs:
           npx cap add android
           npx cap sync android
           if ! grep -q "RECORD_AUDIO" android/app/src/main/AndroidManifest.xml; then
-            sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" /><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" /><application|' android/app/src/main/AndroidManifest.xml
+            sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" /><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" /><queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent><intent><action android:name="android.speech.RecognitionService" /></intent></queries><application|' android/app/src/main/AndroidManifest.xml
           fi
           cd android
           chmod +x gradlew
@@ -37,4 +37,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v1.0.${{ github.run_id }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Shongi AI v1.0.${{ github.run_number }}" --notes "Auto-built Android APK" --latest
+          gh release create "v1.0.${{ github.run_id }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Shongi AI v1.0.${{ github.run_number }}" --notes "Auto-built Android APK with Native Bangla Voice" --latest

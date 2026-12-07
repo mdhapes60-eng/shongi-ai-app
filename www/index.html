@@ -38,21 +38,12 @@
       overflow: hidden;
     }
 
-    .pages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 16px 24px;
-      scroll-behavior: smooth;
-    }
-
+    .pages { flex: 1; overflow-y: auto; padding: 16px 16px 24px; scroll-behavior: smooth; }
     .page { display: none; animation: fadeIn 0.22s ease; }
     .page.active { display: block; }
     #page-chat.active { display: flex; flex-direction: column; height: 100%; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .glass {
       background: var(--glass);
@@ -78,56 +69,38 @@
     }
 
     .avatar-box { text-align: center; border-color: rgba(255, 94, 156, 0.35); }
-
     .avatar-circle {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
+      width: 82px; height: 82px; margin: 0 auto 10px; border-radius: 50%;
       background: linear-gradient(135deg, var(--pink), var(--purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
+      display: flex; align-items: center; justify-content: center; font-size: 38px;
       box-shadow: 0 0 28px rgba(255, 94, 156, 0.35);
       animation: pulse 3s infinite ease-in-out;
     }
-
     @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
     .mood-scroll { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; scrollbar-width: none; }
     .mood-scroll::-webkit-scrollbar { display: none; }
 
     .chip {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      white-space: nowrap;
-      cursor: pointer;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; cursor: pointer;
     }
-    .chip.selected {
-      background: linear-gradient(135deg, rgba(255,94,156,0.4), rgba(139,92,246,0.4));
-      border-color: var(--pink);
-    }
+    .chip.selected { background: linear-gradient(135deg, rgba(255,94,156,0.4), rgba(139,92,246,0.4)); border-color: var(--pink); }
 
     .big-mic-wrap { display: flex; justify-content: center; margin: 18px 0; }
     .big-mic {
       width: 112px; height: 112px; border-radius: 50%; border: none;
       background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
-      color: white; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 4px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      color: white; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; font-size: 12.5px; font-weight: 600; cursor: pointer;
       box-shadow: 0 0 32px rgba(255, 94, 156, 0.45);
     }
 
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
     .quick-btn {
       background: var(--glass); border: 1px solid var(--border); color: var(--text);
-      padding: 13px 12px; border-radius: 16px; text-align: left;
-      font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      padding: 13px 12px; border-radius: 16px; text-align: left; font-size: 13.5px;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
     }
 
     .apk-card { border-color: rgba(59, 130, 246, 0.4); background: rgba(15, 23, 42, 0.65); }
@@ -339,7 +312,7 @@
     <div id="page-call" class="page">
       <div class="glass call-stage">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="small-note" id="callModeTag">⚡ ফাস্ট ভয়েস কল</span>
+          <span class="small-note" id="callModeTag">🌸 হিউম্যান ভয়েস কল</span>
           <span id="callTimer" style="font-weight:600; color:#4ade80;">00:00</span>
         </div>
 
@@ -401,19 +374,19 @@
       <div class="glass" style="border-color: rgba(255, 94, 156, 0.4);">
         <strong>🔑 ফ্রি AI API Key (স্বয়ংক্রিয়ভাবে সেভ হয়)</strong>
 
-        <label class="field-label">Groq API Key (gsk_ দিয়ে শুরু)</label>
-        <div class="input-row">
-          <input type="password" id="setGroqKey" placeholder="gsk_..." oninput="onKeyInput()">
-          <button class="eye-btn" onclick="toggleVis('setGroqKey')">👁️</button>
-        </div>
-        <div id="groqHint" class="small-note"></div>
-
-        <label class="field-label">Google Gemini API Key (AIza দিয়ে শুরু)</label>
+        <label class="field-label">Google Gemini API Key (AIza দিয়ে শুরু — 🧠 চ্যাট + 🌸 আসল মেয়েলি কণ্ঠ!)</label>
         <div class="input-row">
           <input type="password" id="setGeminiKey" placeholder="AIza..." oninput="onKeyInput()">
           <button class="eye-btn" onclick="toggleVis('setGeminiKey')">👁️</button>
         </div>
         <div id="geminiHint" class="small-note"></div>
+
+        <label class="field-label">Groq API Key (gsk_ দিয়ে শুরু — সুপার ফাস্ট উত্তরের জন্য)</label>
+        <div class="input-row">
+          <input type="password" id="setGroqKey" placeholder="gsk_..." oninput="onKeyInput()">
+          <button class="eye-btn" onclick="toggleVis('setGroqKey')">👁️</button>
+        </div>
+        <div id="groqHint" class="small-note"></div>
 
         <button class="btn btn-purple" style="margin-top:12px;" onclick="verifyAndLoadModels()">
           🔍 Key টেস্ট ও সক্রিয় মডেল লোড করুন
@@ -421,24 +394,33 @@
         <div id="apiVerifyStatus" class="status-text"></div>
       </div>
 
-      <div class="glass">
-        <strong>🎙️ মেয়েলি কণ্ঠ ও স্পিচ সেটিংস</strong>
+      <div class="glass" style="border-color: rgba(236, 72, 153, 0.45);">
+        <strong>🎙️ হুবহু মেয়েলি কণ্ঠ সেটিংস</strong>
 
-        <label class="field-label">কণ্ঠ বেছে নিন (বাংলা নারী কণ্ঠ)</label>
-        <select id="setVoiceSelect" onchange="autoSaveFields()"><option value="">অটো সেরা বাংলা মেয়েলি কণ্ঠ</option><option value="Bengali Bangladesh">Bengali Bangladesh (bn_BD)</option><option value="Bengali India">Bengali India (bn_IN)</option></select>
+        <label class="field-label">ভয়েস ইঞ্জিন</label>
+        <select id="setVoiceEngine" onchange="autoSaveFields()">
+          <option value="neural">✨ আসল মানুষের মতো মেয়েলি কণ্ঠ (Gemini Neural — ফ্রি!)</option>
+          <option value="device">📱 ফোনের ডিফল্ট ভয়েস (রোবটিক/অফলাইন ব্যাকআপ)</option>
+        </select>
 
-        <label class="field-label">কণ্ঠের সুর / Pitch (<span id="pitchVal">1.35</span>)</label>
-        <input type="range" id="setVoicePitch" min="0.8" max="1.4" step="0.05" oninput="document.getElementById('pitchVal').textContent=this.value; autoSaveFields();">
+        <label class="field-label">আসল নারী কণ্ঠ বেছে নিন (Gemini Neural)</label>
+        <select id="setNeuralVoice" onchange="autoSaveFields()">
+          <option value="Aoede">🌸 Aoede — মিষ্টি, কোমল ও রোমান্টিক</option>
+          <option value="Leda">💖 Leda — তরুণী, আদুরে ও স্নিগ্ধ</option>
+          <option value="Kore">😊 Kore — স্পষ্ট, প্রাণবন্ত ও বন্ধুসুলভ</option>
+          <option value="Zephyr">😏 Zephyr — চঞ্চল, হাসিখুশি ও দুষ্টু</option>
+          <option value="Sulafat">🤗 Sulafat — উষ্ণ, শান্ত ও যত্নশীল</option>
+        </select>
 
-        <label class="field-label">কথা বলার গতি (<span id="rateVal">0.9</span>)</label>
-        <input type="range" id="setVoiceRate" min="0.8" max="1.35" step="0.05" oninput="document.getElementById('rateVal').textContent=this.value; autoSaveFields();">
+        <label class="field-label">ব্যাকআপ ডিফল্ট কণ্ঠ (যদি ফোনের TTS চলে)</label>
+        <select id="setVoiceSelect" onchange="autoSaveFields()"><option value="">অটো ডিভাইস বাংলা ভয়েস</option><option value="Bengali Bangladesh">Bengali Bangladesh (bn_BD)</option><option value="Bengali India">Bengali India (bn_IN)</option></select>
 
         <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; cursor:pointer;">
           <input type="checkbox" id="setUseWhisper" style="width:auto;" onchange="autoSaveFields()">
           Groq Whisper মাইক ব্যবহার করুন
         </label>
 
-        <button class="btn btn-outline" style="margin-top:10px;" onclick="testFemaleVoice()">🔊 কণ্ঠ টেস্ট করুন</button>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="testFemaleVoice()">🔊 আসল মেয়েলি কণ্ঠ টেস্ট করুন</button>
         <div id="voiceDiagBox" class="status-text"></div>
       </div>
 
@@ -520,7 +502,6 @@
     { id: 'wife', emoji: '👰', label: 'বউ মোড', hint: 'তুমি একজন শালীন, আদুরে, সংসারী ও যত্নশীল বাংলা গল্পের ভার্চুয়াল জীবনসঙ্গীর ভূমিকায় খাওয়া-দাওয়া, কাজ, ভালোবাসা ও সারাদিনের খোঁজখবর নিয়ে ঘরোয়াভাবে কথা বলবে।' }
   ];
 
-  // gpt-oss বাদ দিয়ে বাংলা-বান্ধব মডেল অগ্রাধিকার দেওয়া হয়েছে
   const DEFAULT_MODELS = [
     { value: 'gemini:gemini-3.8-flash', label: '✨ Gemini 3.8 Flash (বাংলা ও আদুরে কথার সেরা)' },
     { value: 'groq:qwen/qwen3.8-27b', label: '🚀 Groq Qwen 3.8 27B (ফাস্ট ও স্মার্ট)' },
@@ -542,6 +523,8 @@
     ghToken: '',
     ghOwner: '',
     ghRepo: 'shongi-ai-app',
+    voiceEngine: 'neural',
+    neuralVoice: 'Aoede',
     voiceName: '',
     voicePitch: 1.15,
     voiceRate: 1.05,
@@ -559,7 +542,6 @@
 
   let isSending = false;
   let activeAbortCtrl = null;
-  let audioUnlocked = false;
 
   function cleanKey(val) { return (val || '').replace(/[\s\u200B-\u200D\uFEFF]/g, '').trim(); }
 
@@ -590,28 +572,125 @@
     return 'শুভ রাত্রি';
   }
 
-  // ==================== মোবাইল অডিও আনলক + নেটিভ APK TTS + ব্রাউজার TTS ====================
+  // ==================== আনলকড অডিও ইঞ্জিন + Gemini Neural মেয়েলি কণ্ঠ ====================
+  let sharedAudioCtx = null;
+  let currentAudioSource = null;
+  let speechGen = 0;
+
+  function getAudioContext() {
+    if (!sharedAudioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      sharedAudioCtx = new AC();
+    }
+    return sharedAudioCtx;
+  }
+
+  function unlockBrowserAudio() {
+    try {
+      const ctx = getAudioContext();
+      if (ctx.state === 'suspended') ctx.resume();
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch (_) {}
+  }
+
   function getNativeTTS() { return window.Capacitor?.Plugins?.TextToSpeech || null; }
   function getNativeSTT() { return window.Capacitor?.Plugins?.SpeechRecognition || null; }
 
-  function unlockBrowserAudio() {
-    if (audioUnlocked) return;
-    audioUnlocked = true;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) {
-        const ctx = new AC();
-        if (ctx.state === 'suspended') ctx.resume();
-      }
-    } catch (_) {}
-    if (!getNativeTTS() && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(' ');
-        u.volume = 0;
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
+  function ensureWavArrayBuffer(bytes, sampleRate = 24000) {
+    if (bytes.length > 44 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+      return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
     }
+    const buf = new ArrayBuffer(44 + bytes.length);
+    const v = new DataView(buf);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    v.setUint32(4, 36 + bytes.length, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
+    v.setUint32(24, sampleRate, true);
+    v.setUint32(28, sampleRate * 2, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    v.setUint32(40, bytes.length, true);
+    new Uint8Array(buf, 44).set(bytes);
+    return buf;
+  }
+
+  async function fetchGeminiNeuralTTS(text) {
+    const apiKey = cleanKey(state.geminiKey);
+    if (!apiKey) throw new Error('Gemini API Key বসানো নেই');
+
+    const voiceName = state.neuralVoice || 'Aoede';
+    const ttsModels = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts'];
+    let lastErr = '';
+
+    for (const ttsModel of ttsModels) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text }] }],
+              generationConfig: {
+                responseModalities: ['AUDIO'],
+                speechConfig: {
+                  voiceConfig: { prebuiltVoiceConfig: { voiceName } }
+                }
+              }
+            })
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || `HTTP ${res.status}`);
+
+        const parts = data.candidates?.[0]?.content?.parts || [];
+        const audioPart = parts.find(p => p.inlineData?.data);
+        if (!audioPart) throw new Error('অডিও ডেটা আসেনি');
+
+        const mime = (audioPart.inlineData.mimeType || '').toLowerCase();
+        const binStr = atob(audioPart.inlineData.data);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+        let rate = 24000;
+        const mRate = mime.match(/rate=(\d+)/);
+        if (mRate) rate = parseInt(mRate[1], 10);
+
+        return ensureWavArrayBuffer(bytes, rate);
+      } catch (e) {
+        lastErr = `${ttsModel}: ${e.message}`;
+      }
+    }
+    throw new Error(lastErr);
+  }
+
+  async function playWavBuffer(arrayBuffer, myGen) {
+    const ctx = getAudioContext();
+    if (ctx.state === 'suspended') await ctx.resume();
+    const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+    if (myGen !== speechGen) return;
+
+    return new Promise((resolve) => {
+      const src = ctx.createBufferSource();
+      src.buffer = audioBuffer;
+      src.connect(ctx.destination);
+      currentAudioSource = src;
+      src.onended = () => {
+        if (currentAudioSource === src) currentAudioSource = null;
+        resolve();
+      };
+      src.start(0);
+    });
   }
 
   let availableVoices = [], speechQueue = [], isSpeakingQueue = false, onSpeechQueueEmpty = null, speechWatchdog = null;
@@ -619,20 +698,18 @@
   async function loadVoices() {
     const sel = document.getElementById('setVoiceSelect');
     if (!sel) return;
-
     const nativeTTS = getNativeTTS();
     if (nativeTTS) {
       try {
         const res = await nativeTTS.getSupportedVoices();
         const bn = (res.voices || []).filter(v => (v.lang || '').toLowerCase().startsWith('bn'));
-        sel.innerHTML = `<option value="">নেটিভ Android বাংলা মেয়েলি কণ্ঠ (অটো)</option>` +
+        sel.innerHTML = `<option value="">নেটিভ Android বাংলা (অটো)</option>` +
           bn.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('');
         return;
       } catch (_) {}
     }
-
     if (!('speechSynthesis' in window)) {
-      sel.innerHTML = `<option value="">এই ভিউয়ারে ভয়েস নেই (Chrome বা APK ব্যবহার করুন)</option>`;
+      sel.innerHTML = `<option value="">শুধু Gemini Neural ভয়েস সক্রিয়</option>`;
       return;
     }
     availableVoices = window.speechSynthesis.getVoices();
@@ -640,19 +717,14 @@
       v.lang.toLowerCase().startsWith('bn') || v.name.toLowerCase().includes('bengali') || v.name.toLowerCase().includes('bangla')
     );
     const listToShow = bnVoices.length ? bnVoices : availableVoices.slice(0, 20);
-    sel.innerHTML = `<option value="">অটো সেরা বাংলা মেয়েলি কণ্ঠ</option>` +
+    sel.innerHTML = `<option value="">অটো ডিভাইস বাংলা ভয়েস</option>` +
       listToShow.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('');
     if (state.voiceName) sel.value = state.voiceName;
   }
+  if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+  else setTimeout(loadVoices, 500);
 
-  if ('speechSynthesis' in window) {
-    loadVoices();
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-  } else {
-    setTimeout(loadVoices, 500);
-  }
-
-  function pickBestFemaleBanglaVoice() {
+  function pickBestDeviceBanglaVoice() {
     if (!availableVoices.length && 'speechSynthesis' in window) availableVoices = window.speechSynthesis.getVoices();
     if (state.voiceName) {
       const exact = availableVoices.find(v => v.name === state.voiceName);
@@ -661,15 +733,23 @@
     const bn = availableVoices.filter(v => v.lang.toLowerCase().startsWith('bn'));
     if (!bn.length) return null;
     const femaleHints = ['nabanita', 'tanisha', 'kalpana', 'female', 'woman', 'ban', 'bnf', 'google বাংলা'];
-    const female = bn.find(v => femaleHints.some(h => v.name.toLowerCase().includes(h)));
-    return female || bn.find(v => v.lang.toLowerCase() === 'bn-bd') || bn[0];
+    return bn.find(v => femaleHints.some(h => v.name.toLowerCase().includes(h))) || bn.find(v => v.lang.toLowerCase() === 'bn-bd') || bn[0];
   }
 
-  function cleanTextForSpeech(txt) { return txt.replace(/[*_`#>\[\]()]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function cleanTextForSpeech(txt) {
+    return txt.replace(/[*_`#>\[\]()]/g, ' ').replace(/[\u{1F300}-\u{1FAFF}]/gu, '').replace(/\s+/g, ' ').trim();
+  }
 
   function stopAllSpeech() {
-    speechQueue = []; isSpeakingQueue = false; onSpeechQueueEmpty = null;
+    speechGen++;
+    speechQueue = [];
+    isSpeakingQueue = false;
+    onSpeechQueueEmpty = null;
     clearTimeout(speechWatchdog);
+    if (currentAudioSource) {
+      try { currentAudioSource.stop(); } catch (_) {}
+      currentAudioSource = null;
+    }
     const nativeTTS = getNativeTTS();
     if (nativeTTS) { try { nativeTTS.stop(); } catch (_) {} }
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
@@ -677,11 +757,6 @@
   }
 
   function enqueueSpeech(sentence, onDoneCallback = null) {
-    const nativeTTS = getNativeTTS();
-    if (!nativeTTS && !('speechSynthesis' in window)) {
-      if (onDoneCallback) onDoneCallback();
-      return;
-    }
     const cleaned = cleanTextForSpeech(sentence);
     if (onDoneCallback) onSpeechQueueEmpty = onDoneCallback;
     if (!cleaned) {
@@ -696,6 +771,7 @@
 
   async function processSpeechQueue() {
     clearTimeout(speechWatchdog);
+    const myGen = speechGen;
     if (!speechQueue.length) {
       isSpeakingQueue = false;
       if (onSpeechQueueEmpty) { const cb = onSpeechQueueEmpty; onSpeechQueueEmpty = null; cb(); }
@@ -706,52 +782,56 @@
     const text = speechQueue.shift();
     if (callActive) setCallVisualState('speaking');
 
-    const pitch = parseFloat(state.voicePitch) || 1.15;
-    const rate = parseFloat(state.voiceRate) || 1.05;
+    // ১. Gemini Neural আসল মেয়েলি কণ্ঠ (প্রাথমিক)
+    if (state.voiceEngine === 'neural' && cleanKey(state.geminiKey)) {
+      try {
+        const wavBuf = await fetchGeminiNeuralTTS(text);
+        if (myGen !== speechGen) return;
+        await playWavBuffer(wavBuf, myGen);
+        if (myGen !== speechGen) return;
+        processSpeechQueue();
+        return;
+      } catch (e) {
+        console.warn('Gemini TTS fallback:', e.message);
+      }
+    }
 
-    // ১. APK-এর ভেতরে থাকলে নেটিভ Android TTS চলবে (১০০% শব্দ হবে!)
+    if (myGen !== speechGen) return;
+
+    // ২. নেটিভ APK TTS ব্যাকআপ
     const nativeTTS = getNativeTTS();
     if (nativeTTS) {
       try {
-        await nativeTTS.speak({ text, lang: 'bn-BD', rate, pitch, volume: 1.0, category: 'ambient' });
-      } catch (_) {
-        try { await nativeTTS.speak({ text, lang: 'bn-IN', rate, pitch, volume: 1.0 }); } catch (_) {}
-      }
+        await nativeTTS.speak({ text, lang: 'bn-BD', rate: 1.05, pitch: 1.15, volume: 1.0, category: 'ambient' });
+      } catch (_) {}
+      if (myGen !== speechGen) return;
       processSpeechQueue();
       return;
     }
 
-    // ২. ব্রাউজারে চললে Chrome Web Speech Synthesis + Watchdog
-    try {
-      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-      const utter = new SpeechSynthesisUtterance(text);
-      const voice = pickBestFemaleBanglaVoice();
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang;
-      } else {
-        utter.lang = 'bn-BD';
-      }
-      utter.pitch = pitch;
-      utter.rate = rate;
-      utter.volume = 1.0;
+    // ৩. ব্রাউজার TTS ব্যাকআপ
+    if ('speechSynthesis' in window) {
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = pickBestDeviceBanglaVoice();
+        if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+        else utter.lang = 'bn-BD';
+        utter.pitch = 1.15; utter.rate = 1.05; utter.volume = 1.0;
 
-      let finished = false;
-      const done = () => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(speechWatchdog);
-        processSpeechQueue();
-      };
-
-      utter.onend = done;
-      utter.onerror = done;
-      // Chrome-এ onend না ফায়ার হওয়ার বাগ থেকে বাঁচাতে সেফটি টাইমার
-      speechWatchdog = setTimeout(done, Math.max(3500, text.length * 160));
-      window.speechSynthesis.speak(utter);
-    } catch (_) {
-      processSpeechQueue();
+        let finished = false;
+        const done = () => {
+          if (finished || myGen !== speechGen) return;
+          finished = true; clearTimeout(speechWatchdog); processSpeechQueue();
+        };
+        utter.onend = done; utter.onerror = done;
+        speechWatchdog = setTimeout(done, Math.max(3500, text.length * 160));
+        window.speechSynthesis.speak(utter);
+        return;
+      } catch (_) {}
     }
+
+    processSpeechQueue();
   }
 
   async function testFemaleVoice() {
@@ -759,46 +839,42 @@
     stopAllSpeech();
     autoSaveFields();
     const diag = document.getElementById('voiceDiagBox');
-    const nativeTTS = getNativeTTS();
+    const sample = `হ্যালো ${state.userNickname}! আমি তোমার ${state.companionName}, তোমার সাথে কথা বলতে আমার খুব ভালো লাগছে।`;
 
-    if (nativeTTS) {
-      diag.textContent = '✅ নেটিভ Android ভয়েস ইঞ্জিন সক্রিয় আছে!';
-      enqueueSpeech(`হ্যালো ${state.userNickname}! আমি তোমার ${state.companionName}, এখন কথা বলা যাচ্ছে!`);
+    if (state.voiceEngine === 'neural') {
+      if (!cleanKey(state.geminiKey)) {
+        diag.innerHTML = '⚠️ আসল মেয়েলি কণ্ঠের জন্য ওপরে আপনার ফ্রি <b>Gemini API Key</b> বসান! এখন ফোনের ডিফল্ট কণ্ঠে চলছে...';
+        enqueueSpeech(sample);
+        return;
+      }
+      diag.textContent = `🌸 Gemini Neural (${state.neuralVoice}) আসল মেয়েলি কণ্ঠ তৈরি হচ্ছে...`;
+      try {
+        const wav = await fetchGeminiNeuralTTS(sample);
+        diag.textContent = `✅ আসল মেয়েলি কণ্ঠ (${state.neuralVoice}) বাজছে!`;
+        await playWavBuffer(wav, speechGen);
+      } catch (e) {
+        diag.innerHTML = `❌ Gemini TTS: ${escapeHtml(e.message)} (ব্যাকআপ কণ্ঠে শোনানো হচ্ছে)`;
+        enqueueSpeech(sample);
+      }
       return;
     }
 
-    if (!('speechSynthesis' in window)) {
-      diag.innerHTML = '❌ এই অ্যাপ/ভিউয়ারে ব্রাউজার ভয়েস সাপোর্ট নেই! ফাইলটি <b>Google Chrome</b>-এ ওপেন করুন অথবা নিচে থেকে <b>APK</b> বানিয়ে ইনস্টল করুন।';
-      return;
-    }
-
-    const voices = window.speechSynthesis.getVoices();
-    const bn = voices.filter(v => v.lang.toLowerCase().startsWith('bn'));
-    if (!voices.length) {
-      diag.innerHTML = '⚠️ এই ভিউয়ারে কোনো ভয়েস পাওয়া যায়নি (ফোন ফাইল-ম্যানেজার ভিউয়ার ভয়েস ব্লক করে)। <b>Google Chrome</b>-এ ওপেন করুন অথবা <b>APK</b> ইনস্টল করুন।';
-    } else if (!bn.length) {
-      diag.innerHTML = `⚠️ ${voices.length}টি ভয়েস আছে কিন্তু বাংলা ভয়েস পাওয়া যায়নি। ফোনের Settings → Text-to-Speech → Google TTS থেকে বাংলা ডাউনলোড করুন।`;
-    } else {
-      diag.innerHTML = `✅ ${bn.length}টি বাংলা ভয়েস পাওয়া গেছে (${escapeHtml(bn[0].name)})! ফোনের মিডিয়া ভলিউম বাড়ানো আছে কিনা দেখুন।`;
-    }
-
-    enqueueSpeech(`হ্যালো ${state.userNickname}! আমি তোমার ${state.companionName}, তোমার সাথে কথা বলতে আমার খুব ভালো লাগছে।`);
+    diag.textContent = '📱 ডিভাইসের ডিফল্ট ভয়েসে চলছে...';
+    enqueueSpeech(sample);
   }
 
-  // ==================== API Key অটো-সেভ ও যাচাই ====================
+  // ==================== API Key ও মডেল যাচাই ====================
   function onKeyInput() {
     const groq = cleanKey(document.getElementById('setGroqKey').value);
     const gemini = cleanKey(document.getElementById('setGeminiKey').value);
     const gHint = document.getElementById('groqHint');
     const mHint = document.getElementById('geminiHint');
 
-    if (groq.startsWith('AIza')) gHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি Gemini Key! নিচের বক্সে বসান।</span>';
-    else if (groq.startsWith('ghp_') || groq.startsWith('github_pat_')) gHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি GitHub টোকেন!</span>';
+    if (groq.startsWith('AIza')) gHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি Gemini Key! ওপরের বক্সে বসান।</span>';
     else if (groq.startsWith('gsk_')) gHint.innerHTML = '<span style="color:#4ade80;">✓ সঠিক Groq ফরম্যাট</span>';
     else gHint.textContent = '';
 
-    if (gemini.startsWith('gsk_')) mHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি Groq Key! ওপরের বক্সে বসান।</span>';
-    else if (gemini.startsWith('ghp_') || gemini.startsWith('github_pat_')) mHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি GitHub টোকেন!</span>';
+    if (gemini.startsWith('gsk_')) mHint.innerHTML = '<span style="color:#f87171;">⚠️ এটি Groq Key! নিচের বক্সে বসান।</span>';
     else if (gemini.startsWith('AIza')) mHint.innerHTML = '<span style="color:#4ade80;">✓ সঠিক Gemini ফরম্যাট</span>';
     else mHint.textContent = '';
 
@@ -815,9 +891,9 @@
     state.autoMood = document.getElementById('setAutoMood').checked;
     state.ghToken = cleanKey(document.getElementById('setGhToken').value);
     state.ghRepo = document.getElementById('setGhRepo').value.trim() || 'shongi-ai-app';
+    state.voiceEngine = document.getElementById('setVoiceEngine').value;
+    state.neuralVoice = document.getElementById('setNeuralVoice').value;
     state.voiceName = document.getElementById('setVoiceSelect').value;
-    state.voicePitch = parseFloat(document.getElementById('setVoicePitch').value);
-    state.voiceRate = parseFloat(document.getElementById('setVoiceRate').value);
     state.useWhisper = document.getElementById('setUseWhisper').checked;
     persist();
   }
@@ -839,7 +915,7 @@
           .map(m => m.name.replace('models/', ''))
           .slice(0, 8);
         gModels.forEach(id => foundModels.push({ value: `gemini:${id}`, label: `✨ Gemini: ${id}` }));
-        logs.push(`✅ Gemini সঠিক (${gModels.length}টি মডেল)`);
+        logs.push(`✅ Gemini সঠিক (${gModels.length}টি মডেল + মেয়েলি কণ্ঠ প্রস্তুত!)`);
       } catch (e) { logs.push(`❌ Gemini: ${e.message}`); }
     }
 
@@ -853,7 +929,6 @@
         const chatModels = (data.data || [])
           .map(m => m.id)
           .filter(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts') && !id.includes('orpheus'));
-        // qwen ও llama আগে সাজানো, gpt-oss শেষে
         chatModels.sort((a, b) => (a.includes('gpt-oss') ? 1 : -1) - (b.includes('gpt-oss') ? 1 : -1));
         chatModels.forEach(id => foundModels.push({ value: `groq:${id}`, label: `⚡ Groq: ${id}` }));
         logs.push(`✅ Groq সঠিক (${chatModels.length}টি মডেল)`);
@@ -922,10 +997,8 @@
     document.getElementById('setGroqKey').value = state.groqKey;
     document.getElementById('setGhToken').value = state.ghToken;
     document.getElementById('setGhRepo').value = state.ghRepo;
-    document.getElementById('setVoicePitch').value = state.voicePitch;
-    document.getElementById('pitchVal').textContent = state.voicePitch;
-    document.getElementById('setVoiceRate').value = state.voiceRate;
-    document.getElementById('rateVal').textContent = state.voiceRate;
+    document.getElementById('setVoiceEngine').value = state.voiceEngine || 'neural';
+    document.getElementById('setNeuralVoice').value = state.neuralVoice || 'Aoede';
     document.getElementById('setUseWhisper').checked = state.useWhisper;
 
     if (state.ghOwner) document.getElementById('ghConnStatus').textContent = `✅ যুক্ত: ${state.ghOwner}`;
@@ -988,7 +1061,7 @@
     };
     const memText = memories.length ? memories.map(m => `- ${m.text}`).join('\n') : 'বিশেষ স্মৃতি নেই।';
     const callRule = isLiveCall
-      ? 'এটি একটি লাইভ ফোন কল! তাই উত্তর খুব ছোট, প্রাণবন্ত এবং ১ থেকে ২টি স্বাভাবিক বাক্যে দেবে, কোনো বুলেট পয়েন্ট বা স্টার চিহ্ন ব্যবহার করবে না।'
+      ? 'এটি একটি লাইভ ফোন কল! তাই উত্তর খুব ছোট, প্রাণবন্ত এবং ১ থেকে ২টি স্বাভাবিক বাক্যে দেবে, কোনো বুলেট পয়েন্ট, ইমোজি বা স্টার চিহ্ন ব্যবহার করবে না।'
       : 'উত্তর মানুষের মতো প্রাণবন্ত, উষ্ণ ও স্বাভাবিক রাখবে।';
 
     if (state.mode === 'assistant' && !isLiveCall) {
@@ -1035,10 +1108,7 @@
           ? await streamGroq(key, modelId, sysPrompt, historySlice, userText, onToken, activeAbortCtrl.signal)
           : await streamGemini(key, modelId, sysPrompt, historySlice, userText, onToken, activeAbortCtrl.signal);
 
-        if (isRefusalText(fullText)) {
-          errors.push(`${modelId}: ফিল্টার ট্রিগার হয়েছে`);
-          continue;
-        }
+        if (isRefusalText(fullText)) { errors.push(`${modelId}: ফিল্টার ট্রিগার`); continue; }
         onDone(fullText, modelId);
         return;
       } catch (e) {
@@ -1118,7 +1188,7 @@
     return full.trim();
   }
 
-  // ==================== বাংলা মাইক (নেটিভ APK + Chrome + Whisper) ====================
+  // ==================== বাংলা মাইক ====================
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   let chatRec = null, whisperRec = null, whisperChunks = [];
 
@@ -1141,7 +1211,6 @@
     const btn = document.getElementById('chatMicBtn');
     const nativeSTT = getNativeSTT();
 
-    // ১. APK-এর নেটিভ মাইক
     if (nativeSTT && !state.useWhisper) {
       try {
         btn.classList.add('mic-recording');
@@ -1150,13 +1219,10 @@
         btn.classList.remove('mic-recording');
         const txt = res.matches?.[0];
         if (txt) { document.getElementById('chatInput').value = txt; sendMessage(); }
-      } catch (e) {
-        btn.classList.remove('mic-recording');
-      }
+      } catch (_) { btn.classList.remove('mic-recording'); }
       return;
     }
 
-    // ২. Groq Whisper মাইক
     if (state.useWhisper || !SpeechRec) {
       if (whisperRec && whisperRec.state === 'recording') { whisperRec.stop(); btn.classList.remove('mic-recording'); return; }
       navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
@@ -1176,7 +1242,6 @@
       return;
     }
 
-    // ৩. Chrome Web Speech
     if (chatRec) { chatRec.stop(); chatRec = null; btn.classList.remove('mic-recording'); return; }
     chatRec = new SpeechRec();
     chatRec.lang = 'bn-BD'; chatRec.interimResults = true; chatRec.continuous = false;
@@ -1248,7 +1313,9 @@
           if (el) el.textContent = full;
           const box = document.getElementById('chatMessages');
           box.scrollTop = box.scrollHeight;
-          if (state.chatAutoSpeak && !isRefusalText(full)) {
+          // Neural ইঞ্জিন হলে পুরো উত্তর একসাথে/বড় অংশে দিলে প্রাকৃতিক সুর সুন্দর থাকে,
+          // ডিভাইস ইঞ্জিনে বাক্য-বাক্য করে পড়বে
+          if (state.chatAutoSpeak && state.voiceEngine !== 'neural' && !isRefusalText(full)) {
             sentenceBuf += tok;
             const match = sentenceBuf.match(/^([\s\S]*?[।?!\n])([\s\S]*)$/);
             if (match && match[1].trim().length >= 4) { enqueueSpeech(match[1]); sentenceBuf = match[2]; }
@@ -1257,7 +1324,8 @@
         onDone: (full, modelId) => {
           messages[aiIdx].text = full || '...'; messages[aiIdx].model = modelId;
           if (state.chatAutoSpeak) {
-            if (!isSpeakingQueue && !sentenceBuf.trim()) enqueueSpeech(full);
+            if (state.voiceEngine === 'neural') enqueueSpeech(full);
+            else if (!isSpeakingQueue && !sentenceBuf.trim()) enqueueSpeech(full);
             else if (sentenceBuf.trim()) enqueueSpeech(sentenceBuf);
           }
         }
@@ -1281,7 +1349,7 @@
     bars.classList.remove('bars-active');
     if (!callActive) { lbl.textContent = 'কল শুরু করতে সবুজ বাটনে চাপুন'; return; }
     if (mode === 'listening') { ring.classList.add('ring-listening'); lbl.textContent = callMuted ? '🔇 মাইক মিউট আছে' : '🎙️ শুনছি... বলুন'; }
-    else if (mode === 'thinking') { lbl.textContent = '⚡ উত্তর তৈরি হচ্ছে...'; }
+    else if (mode === 'thinking') { lbl.textContent = '⚡ মেয়েলি কণ্ঠ তৈরি হচ্ছে...'; }
     else if (mode === 'speaking') { ring.classList.add('ring-speaking'); bars.classList.add('bars-active'); lbl.textContent = `🗣️ ${state.companionName} কথা বলছে...`; }
   }
 
@@ -1296,7 +1364,9 @@
     document.getElementById('callIdleControls').style.display = 'none';
     document.getElementById('callActiveControls').style.display = 'flex';
     document.getElementById('callMuteBtn').textContent = '🎙️';
-    document.getElementById('callModeTag').textContent = state.groqKey ? '⚡ আল্ট্রা-ফাস্ট কল' : '✨ লাইভ কল (Gemini)';
+    document.getElementById('callModeTag').textContent = state.voiceEngine === 'neural' && state.geminiKey
+      ? `🌸 আসল মেয়েলি কণ্ঠ (${state.neuralVoice})`
+      : '⚡ লাইভ ভয়েস কল';
 
     callTimerHandle = setInterval(() => {
       const sec = Math.floor((Date.now() - callStartTime) / 1000);
@@ -1317,7 +1387,6 @@
     if (!callActive || callMuted) return;
     const nativeSTT = getNativeSTT();
 
-    // APK নেটিভ লিসেনিং
     if (nativeSTT) {
       setCallVisualState('listening');
       try {
@@ -1371,7 +1440,6 @@
     if (userText.includes('মনে রেখো') || userText.includes('মনে রাখবে')) { memories.unshift({ text: userText, date: new Date().toISOString() }); persist(); }
     const historySlice = callTranscript.slice(-8);
     callTranscript.push({ role: 'user', text: userText });
-    let sentenceBuf = '';
 
     try {
       await streamAIResponse({
@@ -1379,16 +1447,12 @@
         onToken: (tok, full) => {
           if (!callActive || isRefusalText(full)) return;
           updateLiveSubtitle(state.companionName, full);
-          sentenceBuf += tok;
-          const match = sentenceBuf.match(/^([\s\S]*?[।?!\n])([\s\S]*)$/);
-          if (match && match[1].trim().length >= 3) { enqueueSpeech(match[1]); sentenceBuf = match[2]; }
         },
         onDone: (full) => {
           if (!callActive) return;
           callTranscript.push({ role: 'assistant', text: full });
-          if (sentenceBuf.trim()) enqueueSpeech(sentenceBuf, () => { if (callActive && !callMuted) startListeningInCall(); });
-          else if (!isSpeakingQueue) enqueueSpeech(full, () => { if (callActive && !callMuted) startListeningInCall(); });
-          else onSpeechQueueEmpty = () => { if (callActive && !callMuted) startListeningInCall(); };
+          // পুরো ১-২ বাক্যের উত্তর একবারে Neural মেয়েলি কণ্ঠে বাজালে স্বাভাবিক ও সুমধুর শোনায়
+          enqueueSpeech(full, () => { if (callActive && !callMuted) startListeningInCall(); });
         }
       });
     } catch (e) {
@@ -1453,7 +1517,7 @@
     `).join('');
   }
 
-  // ==================== GitHub কানেকশন ও নেটিভ ভয়েসসহ APK বিল্ড ====================
+  // ==================== GitHub কানেকশন ও APK বিল্ড ====================
   async function connectGithub() {
     const token = cleanKey(document.getElementById('setGhToken').value);
     const repo = document.getElementById('setGhRepo').value.trim() || 'shongi-ai-app';
@@ -1554,7 +1618,7 @@
       }
 
       statusBox.textContent = '২/৪: অ্যাপ + নেটিভ ভয়েস প্লাগইন আপলোড হচ্ছে...';
-      await ghPutFile(token, owner, repo, 'www/index.html', buildCleanSelfHtml(), 'Update Shongi AI web app');
+      await ghPutFile(token, owner, repo, 'www/index.html', buildCleanSelfHtml(), 'Update Shongi AI with Gemini Neural Voice');
 
       await ghPutFile(token, owner, repo, 'package.json', JSON.stringify({
         name: 'shongi-ai',
@@ -1614,9 +1678,9 @@ jobs:
         env:
           GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v1.0.\${{ github.run_id }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Shongi AI v1.0.\${{ github.run_number }}" --notes "Auto-built Android APK with Native Bangla Voice" --latest
+          gh release create "v1.0.\${{ github.run_id }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Shongi AI v1.0.\${{ github.run_number }}" --notes "Auto-built Android APK with Neural & Native Voice" --latest
 `;
-      await ghPutFile(token, owner, repo, '.github/workflows/build-apk.yml', workflowYml, 'Update APK workflow with TTS & STT');
+      await ghPutFile(token, owner, repo, '.github/workflows/build-apk.yml', workflowYml, 'Update APK workflow');
 
       statusBox.textContent = '৩/৪: বিল্ড ট্রিগার করা হচ্ছে...';
       const dispatchTime = Date.now() - 5000;

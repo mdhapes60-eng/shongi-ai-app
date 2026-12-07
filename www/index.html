@@ -276,9 +276,14 @@
         </div>
         <p class="small-note" id="apkGhInfo" style="margin-bottom:10px;">GitHub যুক্ত আছে: mdhapes60-eng/shongi-ai-app — নিচে ক্লিক করে APK তৈরি ও ডাউনলোড করুন।</p>
 
-        <button class="btn btn-purple" id="buildApkBtn" onclick="startApkBuild()" disabled="">
-          এই অ্যাপ এপিকে ইনস্টল করুন
-        </button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-purple" id="buildApkBtn" onclick="startApkBuild()" disabled="">
+            এই অ্যাপ এপিকে ইনস্টল করুন
+          </button>
+          <button class="btn btn-outline" style="width:auto; padding:0 14px;" onclick="checkLastApkStatus()" title="স্ট্যাটাস চেক">
+            🔍
+          </button>
+        </div>
 
         <div id="apkStatusBox" class="status-text"></div>
 
@@ -400,7 +405,7 @@
         <label class="field-label">ভয়েস ইঞ্জিন</label>
         <select id="setVoiceEngine" onchange="autoSaveFields()">
           <option value="neural">✨ আসল মানুষের মতো মেয়েলি কণ্ঠ (Gemini Neural — ফ্রি!)</option>
-          <option value="device">📱 ফোনের ডিফল্ট ভয়েস (রোবটিক/অফলাইন ব্যাকআপ)</option>
+          <option value="device">📱 ফোনের ডিফল্ট ভয়েস (অফলাইন ব্যাকআপ)</option>
         </select>
 
         <label class="field-label">আসল নারী কণ্ঠ বেছে নিন (Gemini Neural)</label>
@@ -412,7 +417,7 @@
           <option value="Sulafat">🤗 Sulafat — উষ্ণ, শান্ত ও যত্নশীল</option>
         </select>
 
-        <label class="field-label">ব্যাকআপ ডিফল্ট কণ্ঠ (যদি ফোনের TTS চলে)</label>
+        <label class="field-label">ব্যাকআপ ডিফল্ট কণ্ঠ</label>
         <select id="setVoiceSelect" onchange="autoSaveFields()"><option value="">অটো ডিভাইস বাংলা ভয়েস</option><option value="Bengali Bangladesh">Bengali Bangladesh (bn_BD)</option><option value="Bengali India">Bengali India (bn_IN)</option></select>
 
         <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; cursor:pointer;">
@@ -643,9 +648,7 @@
               contents: [{ role: 'user', parts: [{ text }] }],
               generationConfig: {
                 responseModalities: ['AUDIO'],
-                speechConfig: {
-                  voiceConfig: { prebuiltVoiceConfig: { voiceName } }
-                }
+                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
               }
             })
           }
@@ -667,9 +670,7 @@
         if (mRate) rate = parseInt(mRate[1], 10);
 
         return ensureWavArrayBuffer(bytes, rate);
-      } catch (e) {
-        lastErr = `${ttsModel}: ${e.message}`;
-      }
+      } catch (e) { lastErr = `${ttsModel}: ${e.message}`; }
     }
     throw new Error(lastErr);
   }
@@ -782,7 +783,6 @@
     const text = speechQueue.shift();
     if (callActive) setCallVisualState('speaking');
 
-    // ১. Gemini Neural আসল মেয়েলি কণ্ঠ (প্রাথমিক)
     if (state.voiceEngine === 'neural' && cleanKey(state.geminiKey)) {
       try {
         const wavBuf = await fetchGeminiNeuralTTS(text);
@@ -791,14 +791,11 @@
         if (myGen !== speechGen) return;
         processSpeechQueue();
         return;
-      } catch (e) {
-        console.warn('Gemini TTS fallback:', e.message);
-      }
+      } catch (e) { console.warn('Gemini TTS fallback:', e.message); }
     }
 
     if (myGen !== speechGen) return;
 
-    // ২. নেটিভ APK TTS ব্যাকআপ
     const nativeTTS = getNativeTTS();
     if (nativeTTS) {
       try {
@@ -809,7 +806,6 @@
       return;
     }
 
-    // ৩. ব্রাউজার TTS ব্যাকআপ
     if ('speechSynthesis' in window) {
       try {
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
@@ -1313,8 +1309,6 @@
           if (el) el.textContent = full;
           const box = document.getElementById('chatMessages');
           box.scrollTop = box.scrollHeight;
-          // Neural ইঞ্জিন হলে পুরো উত্তর একসাথে/বড় অংশে দিলে প্রাকৃতিক সুর সুন্দর থাকে,
-          // ডিভাইস ইঞ্জিনে বাক্য-বাক্য করে পড়বে
           if (state.chatAutoSpeak && state.voiceEngine !== 'neural' && !isRefusalText(full)) {
             sentenceBuf += tok;
             const match = sentenceBuf.match(/^([\s\S]*?[।?!\n])([\s\S]*)$/);
@@ -1451,7 +1445,6 @@
         onDone: (full) => {
           if (!callActive) return;
           callTranscript.push({ role: 'assistant', text: full });
-          // পুরো ১-২ বাক্যের উত্তর একবারে Neural মেয়েলি কণ্ঠে বাজালে স্বাভাবিক ও সুমধুর শোনায়
           enqueueSpeech(full, () => { if (callActive && !callMuted) startListeningInCall(); });
         }
       });
@@ -1517,7 +1510,7 @@
     `).join('');
   }
 
-  // ==================== GitHub কানেকশন ও APK বিল্ড ====================
+  // ==================== GitHub কানেকশন ও APK বিল্ড (Capacitor 8 + SDK 36) ====================
   async function connectGithub() {
     const token = cleanKey(document.getElementById('setGhToken').value);
     const repo = document.getElementById('setGhRepo').value.trim() || 'shongi-ai-app';
@@ -1579,6 +1572,54 @@
     if (!put.ok) throw new Error(`${path}: ${(await put.json()).message}`);
   }
 
+  async function showRunDetails(run, headers, statusBox, dlBox) {
+    const { ghOwner: owner, ghRepo: repo } = state;
+    if (run.status !== 'completed') {
+      statusBox.textContent = `৩/৪: APK বিল্ড চলছে (${run.status === 'in_progress' ? 'কম্পাইল হচ্ছে...' : 'লাইনে আছে...'})`;
+      return false;
+    }
+    if (run.conclusion === 'success') {
+      const relRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, { headers });
+      const relData = await relRes.json();
+      const apkAsset = relData.assets?.find(a => a.name.endsWith('.apk'));
+      if (apkAsset) {
+        statusBox.textContent = `৪/৪: ✅ APK তৈরি সম্পন্ন (${relData.tag_name})!`;
+        document.getElementById('apkDownloadLink').href = apkAsset.browser_download_url;
+        dlBox.style.display = 'block';
+      } else {
+        statusBox.innerHTML = `⚠️ বিল্ড শেষ, কিন্তু Release পাওয়া যায়নি। <a href="${run.html_url}" target="_blank">লগ দেখুন</a>`;
+      }
+    } else {
+      let failedStep = 'অজানা ধাপ';
+      try {
+        const jobsData = await (await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs/${run.id}/jobs`, { headers })).json();
+        const badStep = jobsData.jobs?.[0]?.steps?.find(s => s.conclusion === 'failure');
+        if (badStep) failedStep = badStep.name;
+      } catch (_) {}
+      statusBox.innerHTML = `❌ বিল্ড ব্যর্থ (${run.conclusion}) — ধাপ: <b>${escapeHtml(failedStep)}</b><br><a href="${run.html_url}" target="_blank">🔍 বিস্তারিত লগ দেখুন</a>`;
+    }
+    return true;
+  }
+
+  async function checkLastApkStatus() {
+    if (!state.ghToken || !state.ghOwner) {
+      alert('আগে সেটিংস থেকে GitHub কানেক্ট করুন!');
+      return;
+    }
+    const statusBox = document.getElementById('apkStatusBox');
+    const dlBox = document.getElementById('apkDownloadBox');
+    statusBox.textContent = 'শেষ বিল্ডের অবস্থা দেখা হচ্ছে...';
+    const headers = { 'Authorization': `Bearer ${state.ghToken}`, 'Accept': 'application/vnd.github+json' };
+    try {
+      const runData = await (await fetch(`https://api.github.com/repos/${state.ghOwner}/${state.ghRepo}/actions/runs?per_page=1`, { headers })).json();
+      const latest = runData.workflow_runs?.[0];
+      if (!latest) { statusBox.textContent = 'এখনো কোনো বিল্ড রান নেই।'; return; }
+      await showRunDetails(latest, headers, statusBox, dlBox);
+    } catch (e) {
+      statusBox.textContent = `ত্রুটি: ${e.message}`;
+    }
+  }
+
   async function startApkBuild() {
     if (!state.ghToken || !state.ghOwner) {
       alert('আগে সেটিংস অপশনে গিয়ে GitHub টোকেন দিয়ে কানেক্ট করুন!');
@@ -1617,20 +1658,20 @@
         throw new Error(`রিপোজিটরি চেক ব্যর্থ (${repoCheck.status})`);
       }
 
-      statusBox.textContent = '২/৪: অ্যাপ + নেটিভ ভয়েস প্লাগইন আপলোড হচ্ছে...';
-      await ghPutFile(token, owner, repo, 'www/index.html', buildCleanSelfHtml(), 'Update Shongi AI with Gemini Neural Voice');
+      statusBox.textContent = '২/৪: Capacitor 8 + ভয়েস প্লাগইন আপলোড হচ্ছে...';
+      await ghPutFile(token, owner, repo, 'www/index.html', buildCleanSelfHtml(), 'Update Shongi AI web app');
 
       await ghPutFile(token, owner, repo, 'package.json', JSON.stringify({
         name: 'shongi-ai',
         version: '1.0.0',
         dependencies: {
-          '@capacitor/core': '^7.0.0',
-          '@capacitor/android': '^7.0.0',
-          '@capacitor/cli': '^7.0.0',
-          '@capacitor-community/text-to-speech': '^6.1.0',
-          '@capacitor-community/speech-recognition': '^7.0.1'
+          '@capacitor/core': '^8.0.0',
+          '@capacitor/android': '^8.0.0',
+          '@capacitor/cli': '^8.0.0',
+          '@capacitor-community/text-to-speech': '^8.0.0',
+          '@capacitor-community/speech-recognition': '^8.0.0'
         }
-      }, null, 2), 'Add Capacitor 7 with Native TTS & STT');
+      }, null, 2), 'Use Capacitor 8 matching plugins');
 
       await ghPutFile(token, owner, repo, 'capacitor.config.json', JSON.stringify({
         appId: 'com.shongi.ai',
@@ -1656,14 +1697,18 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Accept Android Licenses
+      - name: Setup Android SDK 36
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-      - name: Build Android APK
+          SDKMGR=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+            "$SDKMGR" "platforms;android-36" "build-tools;36.0.0" >/dev/null 2>&1 || true
+          fi
+      - name: Install Dependencies & Add Android
         env:
           CI: true
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npx cap telemetry off || true
           rm -rf android
           npx cap add android
@@ -1671,6 +1716,8 @@ jobs:
           if ! grep -q "RECORD_AUDIO" android/app/src/main/AndroidManifest.xml; then
             sed -i 's|<application|<uses-permission android:name="android.permission.RECORD_AUDIO" /><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" /><queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent><intent><action android:name="android.speech.RecognitionService" /></intent></queries><application|' android/app/src/main/AndroidManifest.xml
           fi
+      - name: Compile Debug APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -1678,9 +1725,9 @@ jobs:
         env:
           GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v1.0.\${{ github.run_id }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Shongi AI v1.0.\${{ github.run_number }}" --notes "Auto-built Android APK with Neural & Native Voice" --latest
+          gh release create "v1.0.\${{ github.run_id }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Shongi AI v1.0.\${{ github.run_number }}" --notes "Auto-built Android APK" --latest
 `;
-      await ghPutFile(token, owner, repo, '.github/workflows/build-apk.yml', workflowYml, 'Update APK workflow');
+      await ghPutFile(token, owner, repo, '.github/workflows/build-apk.yml', workflowYml, 'Use Capacitor 8 SDK 36 workflow');
 
       statusBox.textContent = '৩/৪: বিল্ড ট্রিগার করা হচ্ছে...';
       const dispatchTime = Date.now() - 5000;
@@ -1703,36 +1750,16 @@ jobs:
       let attempts = 0;
       const poll = setInterval(async () => {
         attempts++;
-        if (attempts > 45) { clearInterval(poll); btn.disabled = false; statusBox.textContent = 'সময় বেশি লাগছে, GitHub Actions-এ দেখুন।'; return; }
+        if (attempts > 45) { clearInterval(poll); btn.disabled = false; statusBox.textContent = 'সময় বেশি লাগছে, 🔍 বাটনে চেক করুন।'; return; }
         try {
           const runData = await (await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs?event=workflow_dispatch&per_page=5`, { headers })).json();
           const latest = (runData.workflow_runs || []).find(r => new Date(r.created_at).getTime() >= dispatchTime);
           if (!latest) return;
 
-          if (latest.status !== 'completed') {
-            statusBox.textContent = `৩/৪: APK বিল্ড চলছে (${latest.status === 'in_progress' ? 'কম্পাইল হচ্ছে...' : 'লাইনে আছে...'}) [${attempts}]`;
-          } else {
+          const done = await showRunDetails(latest, headers, statusBox, dlBox);
+          if (done) {
             clearInterval(poll);
             btn.disabled = false;
-            if (latest.conclusion === 'success') {
-              const relData = await (await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, { headers })).json();
-              const apkAsset = relData.assets?.find(a => a.name.endsWith('.apk'));
-              if (apkAsset) {
-                statusBox.textContent = `৪/৪: ✅ APK তৈরি সম্পন্ন (${relData.tag_name})!`;
-                document.getElementById('apkDownloadLink').href = apkAsset.browser_download_url;
-                dlBox.style.display = 'block';
-              } else {
-                statusBox.innerHTML = `⚠️ বিল্ড শেষ, কিন্তু Release পাওয়া যায়নি। <a href="${latest.html_url}" target="_blank">লগ দেখুন</a>`;
-              }
-            } else {
-              let failedStep = 'অজানা ধাপ';
-              try {
-                const jobsData = await (await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs/${latest.id}/jobs`, { headers })).json();
-                const badStep = jobsData.jobs?.[0]?.steps?.find(s => s.conclusion === 'failure');
-                if (badStep) failedStep = badStep.name;
-              } catch (_) {}
-              statusBox.innerHTML = `❌ বিল্ড ব্যর্থ (${latest.conclusion}) — ধাপ: <b>${escapeHtml(failedStep)}</b><br><a href="${latest.html_url}" target="_blank">🔍 বিস্তারিত লগ দেখুন</a>`;
-            }
           }
         } catch (_) {}
       }, 10000);
